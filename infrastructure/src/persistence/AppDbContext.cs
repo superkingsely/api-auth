@@ -10,4 +10,6 @@ public class AppDbContext : DbContext
 
     // Define your DbSets here, for example:
     // public DbSet<YourEntity> YourEntities { get; set; }
+
+    public DbSet<User> Users { get; set; }
 }
