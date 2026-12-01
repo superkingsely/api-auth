@@ -13,7 +13,7 @@ public class LoginController : ControllerBase
         this.dbContext = dbContext;
     }
 
-    [HttpPost("login")]
+    [HttpPost]
     public IActionResult Login([FromBody] LoginDto loginDto)
     {
         var user = dbContext.Users.FirstOrDefault(u => u.Email == loginDto.Email);

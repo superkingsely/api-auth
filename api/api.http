@@ -5,3 +5,11 @@
 GET {{BaseUrl}}/api/User/get-users
 
 ###
+
+POST {{BaseUrl}}/api/Login
+Content-Type: application/json
+
+{
+    "email": "cj@gmail.com",
+    "password": "okay"
+}
