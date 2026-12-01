@@ -1,4 +1,5 @@
 
+using Microsoft.Extensions.Options;
 using Scalar.AspNetCore;
 
 try
@@ -7,7 +8,7 @@ try
 
     // Add services to the container.
     // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-    builder.Services.AddOpenApi();
+    builder.Services.AddOpenApi(options=>options.AddDocumentTransformer<BearerSecuritySchemeTransformer>());
     builder.Services.AddControllers();
     builder.Services.ConfigureAppServices(builder.Configuration);
 
