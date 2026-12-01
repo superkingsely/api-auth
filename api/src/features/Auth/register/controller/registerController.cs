@@ -27,7 +27,7 @@ public class RegisterController : ControllerBase
         {
             Message = "User registered successfully",
             UserId = user.Id,
-            username = user.Username
+            Username = user.Username
         };
 
         return Ok(response);
