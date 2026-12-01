@@ -21,7 +21,7 @@ try
     app.MapScalarApiReference();
 
     app.UseHttpsRedirection();
-
+    app.ConfigureAppPipeline();
     app.MapControllers();
 
 

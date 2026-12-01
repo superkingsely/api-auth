@@ -7,10 +7,12 @@ using Microsoft.AspNetCore.Mvc;
 public class LoginController : ControllerBase
 {
     private readonly AppDbContext dbContext;
+    private readonly JwtService jwtService;
 
-    public LoginController(AppDbContext dbContext)
+    public LoginController(AppDbContext dbContext, JwtService jwtService)
     {
         this.dbContext = dbContext;
+        this.jwtService = jwtService;
     }
 
     [HttpPost]
@@ -22,11 +24,12 @@ public class LoginController : ControllerBase
         {
             return Unauthorized(new { Message = "Invalid email or password" });
         }
+        var token = jwtService.GenerateToken(user);
 
         var response = new
         {
             Message = "Login successful",
-            Token = "non for now",
+            Token = token,
             UserId = user.Id,
             Username = user.Username
         };

@@ -1,5 +1,6 @@
 
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
@@ -13,6 +14,7 @@ public class UserController : ControllerBase
         this.dbContext = dbContext;
     }
     [HttpGet("get-users")]
+    [Authorize]
     public IActionResult GetUsers()
     {
         var users = dbContext.Users.ToList();

@@ -1,8 +1,10 @@
 @BaseUrl = http://localhost:5038
+@Token ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI1MGZkZDRlMy03NmFiLTQ4ZDMtYjQ1NS0zMzY0NjZiN2Q4NWYiLCJ1bmlxdWVfbmFtZSI6ImNqIiwiZW1haWwiOiJjakBnbWFpbC5jb20iLCJuYmYiOjE3OTYxNDcwMzIsImV4cCI6MTc5NjE0ODgzMiwiaWF0IjoxNzk2MTQ3MDMyfQ.0sHdoZNQTluCHJNeWNcFn3gcN9ziNPAO1C2YpPBG_XQ"
 
 
 
 GET {{BaseUrl}}/api/User/get-users
+Authorization: Bearer {{Token}}
 
 ###
 
@@ -13,3 +15,4 @@ Content-Type: application/json
     "email": "cj@gmail.com",
     "password": "okay"
 }
+###
