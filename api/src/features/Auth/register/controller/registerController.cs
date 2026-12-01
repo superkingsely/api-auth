@@ -6,13 +6,30 @@ using Microsoft.AspNetCore.Mvc;
 [Route("api/[controller]")]
 public class RegisterController : ControllerBase
 {
-    public RegisterController()
+    private readonly AppDbContext dbContext;
+
+    public RegisterController(AppDbContext dbContext)
     {
+        this.dbContext = dbContext;
     }
 
     [HttpPost("register-user")]
     public IActionResult Register([FromBody] CreateUserDto createUserDto)
     {
-        return Ok();
+        var user = createUserDto.ToUser();
+        user.HashPassword = BCrypt.Net.BCrypt.HashPassword(user.Password ?? "");
+        
+
+        dbContext.Users.Add(user);
+        dbContext.SaveChanges();
+
+        var response = new
+        {
+            Message = "User registered successfully",
+            UserId = user.Id,
+            username = user.Username
+        };
+
+        return Ok(response);
     }
 }
