@@ -1,6 +1,7 @@
-@api_HostAddress = http://localhost:5038
+@BaseUrl = http://localhost:5038
 
-GET {{api_HostAddress}}/weatherforecast/
-Accept: application/json
+
+
+GET {{BaseUrl}}/api/User/get-users
 
 ###

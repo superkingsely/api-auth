@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
-public class UserControllers : ControllerBase
+public class UserController : ControllerBase
 {
     private readonly AppDbContext dbContext;
 
-    public UserControllers(AppDbContext dbContext)
+    public UserController(AppDbContext dbContext)
     {
         this.dbContext = dbContext;
     }
